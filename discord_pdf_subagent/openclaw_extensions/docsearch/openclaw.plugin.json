@@ -1,0 +1,13 @@
+{
+  "id": "docsearch",
+  "name": "Local Doc Search",
+  "description": "Search locally indexed PDFs via docsvc (loopback)",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "baseUrl": { "type": "string" },
+      "defaultK": { "type": "integer", "minimum": 1, "maximum": 10 }
+    }
+  }
+}

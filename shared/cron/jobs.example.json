@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "REPLACE_JOB_ID_1",
+      "agentId": "main",
+      "name": "Daily memory file creation",
+      "enabled": false,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 0 * * *",
+        "tz": "America/Denver"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Create today's memory file using workspace policy."
+      },
+      "delivery": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "REPLACE_JOB_ID_2",
+      "agentId": "main",
+      "name": "Daily morning brief",
+      "enabled": false,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 7 * * *",
+        "tz": "America/Denver"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Send a concise morning brief based on configured sources."
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "REPLACE_TELEGRAM_USER_ID",
+        "bestEffort": true
+      }
+    }
+  ]
+}

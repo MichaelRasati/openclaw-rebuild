@@ -1,0 +1,12 @@
+[
+  {
+    "path": "REPLACE_FILE_1.pdf",
+    "label": "Replace Document 1",
+    "url": "https://example.com/docs/replace-file-1"
+  },
+  {
+    "path": "REPLACE_FILE_2.pdf",
+    "label": "Replace Document 2",
+    "url": "https://example.com/docs/replace-file-2"
+  }
+]

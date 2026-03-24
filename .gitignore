@@ -1,0 +1,20 @@
+# Local runtime and secrets
+.env
+secrets.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Logs and reports
+*.log
+*.sqlite
+*.db
+*.csv
+*.bak.*
+
+# OS/editor
+.DS_Store
+*.swp
+*.swo

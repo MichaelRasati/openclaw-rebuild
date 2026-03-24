@@ -1,0 +1,15 @@
+[Unit]
+Description=OpenClaw Doc Search Service (local)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.openclaw/workspace-docs/docsvc
+Environment=DOCS_ROOT=%h/.openclaw/workspace-docs/docs
+Environment=DOCS_INDEX_DB=%h/.openclaw/workspace-docs/docsvc/index.sqlite
+ExecStart=%h/.openclaw/workspace-docs/docsvc/.venv/bin/uvicorn docsvc:app --host 127.0.0.1 --port ${DOCSVC_PORT} --app-dir %h/.openclaw/workspace-docs/docsvc
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

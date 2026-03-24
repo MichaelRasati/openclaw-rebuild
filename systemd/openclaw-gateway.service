@@ -1,0 +1,20 @@
+[Unit]
+Description=OpenClaw Gateway (rebuild)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+Environment=HOME=%h
+Environment=TMPDIR=/tmp
+Environment=PATH=%h/.npm-global/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=-%h/.openclaw/.env
+EnvironmentFile=-%h/.openclaw/secrets.env
+ExecStart=/usr/bin/env openclaw gateway --port ${OPENCLAW_GATEWAY_PORT}
+Restart=always
+RestartSec=5
+KillMode=process
+
+[Install]
+WantedBy=default.target

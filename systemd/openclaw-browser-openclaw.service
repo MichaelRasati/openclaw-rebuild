@@ -1,0 +1,17 @@
+[Unit]
+Description=OpenClaw Headless Chrome (openclaw profile)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/google-chrome-stable --remote-debugging-address=127.0.0.1 --remote-debugging-port=${OPENCLAW_BROWSER_PORT} --user-data-dir=%h/.openclaw/browser/openclaw/user-data --no-first-run --no-default-browser-check --disable-sync --disable-background-networking --disable-component-update --disable-features=Translate,MediaRouter --disable-session-crashed-bubble --hide-crash-restore-bubble --password-store=basic --headless=new --disable-gpu --no-sandbox --disable-setuid-sandbox --disable-dev-shm-usage --disable-blink-features=AutomationControlled about:blank
+Environment=HOME=%h
+Environment=TMPDIR=/tmp
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
